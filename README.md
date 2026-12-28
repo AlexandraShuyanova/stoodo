@@ -2,9 +2,16 @@
 
 **Live demo:** [stoodo-demo.vercel.app](https://stoodo-demo.vercel.app/)
 
-> **Note:** to keep the demo free of spam and inappropriate content, posts created by
-> regular users are reviewed before they appear in the feed. You can register, like
-> posts, search and try the editor; your post will be published after approval.
+You can register, like posts, search and try the editor.
+
+## Try the live demo
+
+You can sign in to try liking posts and creating one yourself:
+
+- **Email:** `user@gmail.com`
+- **Password:** `user12345`
+
+> To limit spam and inappropriate content, posts created by regular users—including posts from this shared demo account—are reviewed before they appear in the feed.
 
 A full-stack blogging platform for students: write posts in a rich-text editor, attach images, pick a topic, search the feed and like what you read.
 
@@ -121,6 +128,7 @@ Base path: `/api/v1`. 🔒 = requires `Authorization: Bearer <token>`.
 
 - [ ] Pagination / infinite scroll for the feed
 - [ ] Admin moderation UI (publish / unpublish posts from the site)
+- [ ] Author submissions page for posts pending moderation, separate from drafts
 - [ ] Refresh tokens (the `refresh_tokens` table is already in the schema)
 - [ ] Comments, bookmarks (Library), Favourites and Drafts pages
 - [ ] Input validation and rate limiting on the API
