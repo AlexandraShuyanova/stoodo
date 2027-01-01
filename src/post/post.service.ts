@@ -23,7 +23,7 @@ export async function createPost(data: CreatePostRequest, userId: string, userRo
             topic_id: topicId,
             image_id: image,
             owner_id: userId,
-            is_published: userRole === 'ADMIN',
+            is_published: true,
             created_by: userId,
             created_at: new Date(),
         }
