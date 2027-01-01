@@ -4,7 +4,11 @@ import { Request, Response } from 'express'
 export async function register(req: Request, res: Response) {
 
     try {
-        const authResponse = await authService.register(req.body);
+        const username = req.body.username.trim();
+        const authResponse = await authService.register({
+            ...req.body,
+            username
+        });
         res.status(201).json(authResponse);
     } catch (error){
         console.error(error);

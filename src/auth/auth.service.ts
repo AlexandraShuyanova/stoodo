@@ -3,8 +3,6 @@ import {PrismaClient} from "@prisma/client";
 import {generateAccessToken, verifyToken} from "../jwt/jwt.service";
 
 export interface RegisterRequest {
-    firstName: string;
-    lastName: string;
     username: string;
     email: string;
     password: string;
@@ -20,28 +18,39 @@ export interface AuthenticationRequest {
 const prisma = new PrismaClient();
 
 export async function register(data: RegisterRequest) {
-    const { email, username, password, firstName, lastName } = data;
+    const { email, username, password } = data;
 
     if (!email || !username || !password) {
         throw new Error('All fields are required');
     }
 
-    const existingUser = await prisma.users.findUnique({
+    const existingEmail = await prisma.users.findUnique({
         where: {
             email
         }
     });
 
-    if (existingUser) {
-        throw new Error('User already exists');
+    if (existingEmail) {
+        throw new Error('Email is already registered');
+    }
+
+    const existingUsername = await prisma.users.findFirst({
+        where: {
+            username: {
+                equals: username,
+                mode: 'insensitive',
+            },
+        },
+    });
+
+    if (existingUsername) {
+        throw new Error('Username is already taken');
     }
 
     const hashedPassword = await bcrypt.hash(password, 10);
 
     const user = await prisma.users.create({
         data: {
-            first_name: firstName,
-            last_name: lastName,
             username,
             email,
             password: hashedPassword,
@@ -115,8 +124,6 @@ export async function userInfo(authHeader?: string ) {
         },
         select: {
             id: true,
-            first_name: true,
-            last_name: true,
             username: true,
             created_by: true,
             created_at: true,
@@ -131,8 +138,6 @@ export async function userInfo(authHeader?: string ) {
 
     return {
         id: user.id,
-        firstName: user.first_name,
-        lastName: user.last_name,
         username: user.username,
         createdBy: user.created_by,
         createdAt: user.created_at,

@@ -123,8 +123,8 @@ model topics {
 
 model users {
   id                                                  String               @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
-  first_name                                          String               @db.VarChar(256)
-  last_name                                           String               @db.VarChar(256)
+  first_name                                          String?              @db.VarChar(256)
+  last_name                                           String?              @db.VarChar(256)
   username                                            String               @unique @db.VarChar(256)
   email                                               String               @unique @db.VarChar(256)
   password                                            String               @db.VarChar(256)
