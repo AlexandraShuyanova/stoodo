@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import {
     createPost,
+    deletePost,
     getPosts,
     getPostBySlug,
     likePost,
@@ -18,5 +19,6 @@ router.get('/user_interaction_by_post/:id', authMiddleware, getUserPostInteracti
 router.get('/post_stat/:id', getPostStat)
 router.post('/create', authMiddleware, createPost);
 router.post('/like_post/:id', authMiddleware, likePost);
+router.delete('/delete_post/:id', authMiddleware, deletePost);
 
 export default router;

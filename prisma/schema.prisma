@@ -73,14 +73,14 @@ model posts_content {
   last_modified_at                            DateTime? @db.Timestamp(6)
   users_posts_content_created_byTousers       users?    @relation("posts_content_created_byTousers", fields: [created_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
   users_posts_content_last_modified_byTousers users?    @relation("posts_content_last_modified_byTousers", fields: [last_modified_by], references: [id], onDelete: NoAction, onUpdate: NoAction)
-  posts                                       posts     @relation(fields: [post_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  posts                                       posts     @relation(fields: [post_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
 }
 
 model posts_tags {
   id      String  @id @default(dbgenerated("gen_random_uuid()")) @db.Uuid
   tags_id String? @db.Uuid
   post_id String? @db.Uuid
-  posts   posts?  @relation(fields: [post_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  posts   posts?  @relation(fields: [post_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   tags    tags?   @relation(fields: [tags_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 }
 
@@ -91,7 +91,7 @@ model posts_user_history {
   is_opened Boolean
   is_viewed Boolean
   is_liked  Boolean
-  posts     posts   @relation(fields: [post_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
+  posts     posts   @relation(fields: [post_id], references: [id], onDelete: Cascade, onUpdate: NoAction)
   users     users   @relation(fields: [user_id], references: [id], onDelete: NoAction, onUpdate: NoAction)
 
   @@unique([post_id, user_id])

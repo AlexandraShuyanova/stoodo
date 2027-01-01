@@ -87,3 +87,19 @@ export async function getPostStat(req: Request, res: Response) {
         });
     }
 }
+
+export async function deletePost(req: Request, res: Response) {
+    try {
+        const deletePostResponse = await postService.deletePost(
+            req.params.id as string,
+            req.user!.id,
+            req.user!.role,
+        );
+        res.status(201).json(deletePostResponse);
+    } catch (error) {
+        console.error(error);
+        res.status(400).json({
+            error: error instanceof Error ? error.message : "Unknown error",
+        });
+    }
+}

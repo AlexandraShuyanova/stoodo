@@ -167,3 +167,22 @@ export async function getPostStat(postId: string) {
         views_count,
     }
 }
+
+export async function deletePost(postId: string, userId: string, userRole: string) {
+    const post = await prisma.posts.findUnique({
+        where: { id: postId},
+        select: {owner_id: true}
+    });
+
+    if (!post) {
+        throw new Error('Post not found');
+    }
+
+    if (userRole !== 'ADMIN' && post.owner_id !== userId) {
+        throw new Error('You cannot delete this post');
+    }
+
+    return prisma.posts.delete({
+        where: { id: postId },
+    });
+}

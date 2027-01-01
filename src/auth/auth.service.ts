@@ -129,6 +129,7 @@ export async function userInfo(authHeader?: string ) {
             created_at: true,
             last_modified_by: true,
             last_modified_at: true,
+            role: true
         },
     });
 
@@ -139,6 +140,7 @@ export async function userInfo(authHeader?: string ) {
     return {
         id: user.id,
         username: user.username,
+        role: user.role,
         createdBy: user.created_by,
         createdAt: user.created_at,
         lastModifiedBy: user.last_modified_by,
