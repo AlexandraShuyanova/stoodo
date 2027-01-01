@@ -66,8 +66,7 @@ export async function getPosts(search: string | undefined) {
             owner: {
                 select: {
                     id: true,
-                    first_name: true,
-                    last_name: true,
+                    username: true
                 },
             },
         }
@@ -102,8 +101,7 @@ export async function getPostBySlug(slug: string) {
             owner: {
                 select: {
                     id: true,
-                    first_name: true,
-                    last_name: true,
+                    username: true
                 }
             }
         }
